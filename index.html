@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Estudos Interativo — Ciências, Gramática e Literatura</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            font-size: 11pt;
+            background-color: #fcfcfd;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .header-banner {
+            margin: -30px -30px 0 -30px;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .header-banner h1 {
+            margin: 0;
+            font-size: 24pt;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-banner p {
+            margin: 8px 0 0 0;
+            font-size: 13pt;
+            color: #e0e6ed;
+            font-weight: 300;
+        }
+
+        /* MENU DE NAVEGAÇÃO / ABAS */
+        .nav-menu {
+            display: flex;
+            background: #f1f5f9;
+            margin: 0 -30px 25px -30px;
+            padding: 0 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 11pt;
+            font-weight: bold;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-btn:hover {
+            color: #1e3c72;
+        }
+
+        .nav-btn.active {
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+            background: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ESTILOS DE CONTEÚDO */
+        .fast-recall {
+            background-color: #ebf3fe;
+            border-left: 5px solid #2a5298;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .fast-recall h4 {
+            margin: 0 0 6px 0;
+            color: #1e3c72;
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fast-recall p {
+            margin: 0;
+            font-size: 12pt;
+            font-weight: bold;
+            color: #333;
+        }
+
+        h2 {
+            font-size: 16pt;
+            color: #1e3c72;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        h3 {
+            font-size: 12.5pt;
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .badge-axial {
+            background-color: #e1f5fe;
+            color: #0288d1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10pt;
+            font-weight: bold;
+        }
+
+        .badge-apendicular {
+            background-color: #e8f5e9;
+            color: #388e3c;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10pt;
+            font-weight: bold;
+        }
+
+        .check-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .check-list li::before {
+            content: "✓ ";
+            color: #2ed573;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        .video-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            margin: 5px 6px 8px 0;
+            background-color: #ffffff;
+            color: #1e3c72;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 10pt;
+            font-weight: 500;
+        }
+
+        .video-btn:hover {
+            background-color: #f1f5f9;
+            border-color: #1e3c72;
+        }
+
+        .injury-card {
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+        }
+
+        .injury-card strong {
+            color: #c0392b;
+            font-size: 11.5pt;
+        }
+
+        .grammar-card {
+            background-color: #f8fafc;
+            border-left: 4px solid #1e3c72;
+            border-radius: 4px;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+        }
+
+        .summary-block {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .gland-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .gland-table th {
+            background-color: #2a5298;
+            color: white;
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 10.5pt;
+        }
+
+        .gland-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .flex-col {
+            flex: 1;
+        }
+
+        @media (max-width: 600px) {
+            .flex-container {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Banner -->
+        <div class="header-banner">
+            <h1>Guia de Estudos Interativo</h1>
+            <p>Biologia, Gramática & Literatura reunidos</p>
+        </div>
+
+        <!-- Menu de Abas -->
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="switchTab('biologia')">🧬 Ciências / Biologia</button>
+            <button class="nav-btn" onclick="switchTab('gramatica')">📝 Gramática</button>
+            <button class="nav-btn" onclick="switchTab('literatura')">📰 Literatura / Jornalismo</button>
+        </div>
+
+        <!-- TAB 1: BIOLOGIA -->
+        <div id="biologia" class="tab-content active">
+            <div class="fast-recall">
+                <h4>💡 Para Decorar Rápido:</h4>
+                <p>Ossos sustentam ➜ Músculos movimentam ➜ Nervos comandam ➜ Hormônios regulam.</p>
+            </div>
+
+            <h2>🦴 1. Sistema Esquelético</h2>
+            <p>O sistema esquelético é constituído por ossos, cartilagens, articulações e ligamentos[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span). Ele funciona como a fundação mecânica do corpo[span_2](start_span)[span_2](end_span).</p>
+            
+            <div class="flex-container">
+                <div class="flex-col">
+                    <h3>Funções Principais:</h3>
+                    <ul class="check-list">
+                        <li>Sustentação estrutural do corpo[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span).</li>
+                        <li>Proteção de órgãos vitais (ex: crânio e caixa torácica)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span).</li>
+                        <li>Produção de células sanguíneas na medula óssea[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span).</li>
+                        <li>Armazenamento de minerais como cálcio e fósforo[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span).</li>
+                        <li>Alavanca biomecânica para a locomoção[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).</li>
+                    </ul>
+                </div>
+                <div class="flex-col" style="border-left: 1px solid #e2e8f0; padding-left: 20px;">
+                    <h3>Estruturas Fundamentais:</h3>
+                    <ul>
+                        <li><strong>Ossos:</strong> Formam o esqueleto[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span).</li>
+                        <li><strong>Cartilagens:</strong> Tecido flexível que reduz o atrito[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span).</li>
+                        <li><strong>Articulações:</strong> Unem os ossos[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span).</li>
+                        <li><strong>Ligamentos:</strong> Ligam os ossos entre si[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Divisão do Esqueleto</h3>
+            <div class="flex-container">
+                <div class="flex-col">
+                    <p><span class="badge-axial">Esqueleto Axial</span> (Eixo central):</p>
+                    <ul>
+                        <li>Crânio[span_21](start_span)[span_21](end_span)[span_22](start_span)[span_22](end_span)</li>
+                        <li>Coluna vertebral[span_23](start_span)[span_23](end_span)[span_24](start_span)[span_24](end_span)</li>
+                        <li>Costelas[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span)</li>
+                    </ul>
+                </div>
+                <div class="flex-col">
+                    <p><span class="badge-apendicular">Esqueleto Apendicular</span> (Membros):</p>
+                    <ul>
+                        <li>Braços e Pernas[span_27](start_span)[span_27](end_span)[span_28](start_span)[span_28](end_span)</li>
+                        <li>Cintura escapular e pélvica[span_29](start_span)[span_29](end_span)[span_30](start_span)[span_30](end_span)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>💪 2. Sistema Muscular</h2>
+            <p>Responsável pelos movimentos do corpo, manutenção da postura e produção de calor[span_31](start_span)[span_31](end_span)[span_32](start_span)[span_32](end_span).</p>
+            <h3>Tipos de Músculos:</h3>
+            <ol>
+                <li><strong>Estriado Esquelético:</strong> Movimento voluntário, ligado aos ossos (ex: bíceps, tríceps)[span_33](start_span)[span_33](end_span)[span_34](start_span)[span_34](end_span).</li>
+                <li><strong>Estriado Cardíaco:</strong> Forma o coração, movimento involuntário[span_35](start_span)[span_35](end_span)[span_36](start_span)[span_36](end_span).</li>
+                <li><strong>Liso:</strong> Presente em órgãos internos (ex: estômago, intestino), movimento involuntário[span_37](start_span)[span_37](end_span)[span_38](start_span)[span_38](end_span).</li>
+            </ol>
+
+            <h2>🤕 3. Lesões Locomotoras</h2>
+            <div class="injury-card"><strong>Fratura:</strong> Quebra total ou parcial de um osso[span_39](start_span)[span_39](end_span)[span_40](start_span)[span_40](end_span).</div>
+            <div class="injury-card"><strong>Luxação:</strong> Quando o osso sai da articulação[span_41](start_span)[span_41](end_span)[span_42](start_span)[span_42](end_span).</div>
+            <div class="injury-card"><strong>Entorse:</strong> Lesão dos ligamentos causada por torção[span_43](start_span)[span_43](end_span)[span_44](start_span)[span_44](end_span).</div>
+            <div class="injury-card"><strong>Distensão muscular:</strong> Alongamento excessivo ou rompimento das fibras[span_45](start_span)[span_45](end_span)[span_46](start_span)[span_46](end_span).</div>
+            <div class="injury-card"><strong>Tendinite:</strong> Inflamação dos tendões[span_47](start_span)[span_47](end_span)[span_48](start_span)[span_48](end_span).</div>
+
+            <h2>🧠 4. Sistema Nervoso</h2>
+            <p>Controla e coordena as atividades do organismo por meio dos <strong>neurônios</strong>[span_49](start_span)[span_49](end_span)[span_50](start_span)[span_50](end_span).</p>
+            <ul>
+                <li><strong>SNC (Central):</strong> Encéfalo (Cérebro, Cerebelo, Tronco Encefálico) e Medula espinhal[span_51](start_span)[span_51](end_span)[span_52](start_span)[span_52](end_span).</li>
+                <li><strong>SNP (Periférico):</strong> Nervos que ligam o SNC ao resto do corpo[span_53](start_span)[span_53](end_span)[span_54](start_span)[span_54](end_span).</li>
+            </ul>
+            <div class="injury-card" style="border-left: 4px solid #e67e22; background: #fffaf5;">
+                <strong>Ato Reflexo:</strong> Resposta rápida e involuntária a um estímulo (ex: retirar a mão do fogo)[span_55](start_span)[span_55](end_span)[span_56](start_span)[span_56](end_span).
+            </div>
+
+            <h2>🧪 5. Sistema Endócrino</h2>
+            <p>Formado por glândulas que produzem <strong>hormônios</strong> para regular crescimento, metabolismo e reprodução[span_57](start_span)[span_57](end_span)[span_58](start_span)[span_58](end_span).</p>
+            <table class="gland-table">
+                <thead>
+                    <tr><th>Glândula</th><th>Função Principal</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Hipófise</strong></td><td>Controla outras glândulas[span_59](start_span)[span_59](end_span)[span_60](start_span)[span_60](end_span).</td></tr>
+                    <tr><td><strong>Tireoide</strong></td><td>Regula o metabolismo[span_61](start_span)[span_61](end_span)[span_62](start_span)[span_62](end_span).</td></tr>
+                    <tr><td><strong>Pâncreas</strong></td><td>Controla a glicose no sangue[span_63](start_span)[span_63](end_span)[span_64](start_span)[span_64](end_span).</td></tr>
+                    <tr><td><strong>Suprarrenais</strong></td><td>Produzem adrenalina[span_65](start_span)[span_65](end_span)[span_66](start_span)[span_66](end_span).</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 2: GRAMÁTICA -->
+        <div id="gramatica" class="tab-content">
+            <div class="fast-recall" style="background-color: #f0fdf4; border-left-color: #16a34a;">
+                <h4>💡 Macete Gramatical:</h4>
+                <p>Adjunto Adnominal ➜ Grudado no Substantivo | Adjunto Adverbial ➜ Indica Circunstância (Tempo, Lugar...)</p>
+            </div>
+
+            <h2>📝 Adjunto Adnominal</h2>
+            <p>É o termo que acompanha um <strong>substantivo</strong> para caracterizá-lo, determiná-lo ou especificá-lo.</p>
+            
+            <h3>Apoios estruturais (Exemplos):</h3>
+            <ul>
+                <li><strong>Artigo:</strong> <span style="color: #0288d1; font-weight: bold;">A</span> casa é grande.</li>
+                <li><strong>Pronome:</strong> <span style="color: #0288d1; font-weight: bold;">Meu</span> caderno sumiu.</li>
+                <li><strong>Numeral:</strong> <span style="color: #0288d1; font-weight: bold;">Três</span> alunos chegaram.</li>
+                <li><strong>Adjetivo:</strong> O carro <span style="color: #0288d1; font-weight: bold;">vermelho</span> passou.</li>
+                <li><strong>Locução adjetiva:</strong> A casa <span style="color: #0288d1; font-weight: bold;">do vizinho</span> é bonita.</li>
+            </ul>
+
+            <h2>📍 Adjunto Adverbial</h2>
+            <p>É o termo que modifica um <strong>verbo</strong>, um <strong>adjetivo</strong> ou outro <strong>advérbio</strong>, indicando uma circunstância.</p>
+
+            <h3>Circunstâncias Exemplificadas:</h3>
+            <div class="grammar-card"><strong>⏰ Tempo:</strong> Cheguei <span style="color: #c0392b; font-weight: bold;">cedo</span>.</div>
+            <div class="grammar-card"><strong>🗺️ Lugar:</strong> Moro <span style="color: #c0392b; font-weight: bold;">em Boa Vista</span>.</div>
+            <div class="grammar-card"><strong>🏃 Modo:</strong> Ele falou <span style="color: #c0392b; font-weight: bold;">calmamente</span>.</div>
+            <div class="grammar-card"><strong>⚡ Intensidade:</strong> Estudo <span style="color: #c0392b; font-weight: bold;">muito</span>.</div>
+        </div>
+
+        <!-- TAB 3: LITERATURA / JORNALISMO -->
+        <div id="literatura" class="tab-content">
+            <div class="fast-recall" style="background-color: #fff7ed; border-left-color: #f97316;">
+                <h4>💡 Essência do Gênero:</h4>
+                <p>Notícia é factual, rápida e direta. A informação mais importante sempre vem primeiro!</p>
+            </div>
+
+            <h2>📰 Gênero Textual: Notícia</h2>
+            <p>A notícia é um texto jornalístico cujo objetivo principal é <strong>informar fatos reais e recentes</strong> de interesse público de forma clara, objetiva e imparcial.</p>
+
+            <h3>🎯 Características Principais</h3>
+            <ul class="check-list">
+                <li>Relata acontecimentos verdadeiros e atuais.</li>
+                <li>Linguagem direta e impessoal (foco no fato, não no autor).</li>
+                <li>Foco informativo (busca informar, não emitir opinião).</li>
+            </ul>
+
+            <h2>🏗️ Estrutura Tradicional (Pirâmide Invertida)</h2>
+            
+            <div class="injury-card" style="border-left: 4px solid #1e3c72;">
+                <strong>1. Manchete (Título Principal):</strong> Frase impactante para chamar atenção. <br>
+                <span style="color: #64748b; font-style: italic;">Exemplo: "Alunos realizam feira de ciências na escola"</span>
+            </div>
+
+            <div class="injury-card" style="border-left: 4px solid #2a5298;">
+                <strong>2. Subtítulo (Linha Fina):</strong> Informação complementar que detalha o título. <br>
+                <span style="color: #64748b; font-style: italic;">Exemplo: "Projetos acadêmicos foram desenvolvidos ao longo do semestre."</span>
+            </div>
+
+            <div class="injury-card" style="border-left: 4px solid #16a34a;">
+                <strong>3. Lead (Lide):</strong> O primeiro parágrafo do texto. Ele deve responder rapidamente a 6 perguntas fundamentais:
+                <ul style="margin-top: 5px; margin-bottom: 5px;">
+                    <li><strong>O quê?</strong> (O fato)</li>
+                    <li><strong>Quem?</strong> (Os envolvidos)</li>
+                    <li><strong>Quando?</strong> (O momento)</li>
+                    <li><strong>Onde?</strong> (O local)</li>
+                    <li><strong>Como?</strong> (O modo)</li>
+                    <li><strong>Por quê?</strong> (A causa)</li>
+                </ul>
+            </div>
+
+            <div class="injury-card" style="border-left: 4px solid #64748b;">
+                <strong>4. Corpo da Notícia:</strong> Todos os parágrafos seguintes, onde se desenvolvem os detalhes, explicações extras e depoimentos dos envolvidos.
+            </div>
+
+            <h2>⚠️ Diferença: Notícia vs. Reportagem</h2>
+            <table class="gland-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">📰 Notícia</th>
+                        <th style="width: 50%;">📋 Reportagem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Foco em um fato **imediato, pontual e recente**.</td>
+                        <td>Investigação **aprofundada** de um tema amplo.</td>
+                    </tr>
+                    <tr>
+                        <td>Texto curto, rápido e direto.</td>
+                        <td>Texto longo, com dados, análises e múltiplas fontes.</td>
+                    </tr>
+                    <tr>
+                        <td>Estritamente impessoal e factual.</td>
+                        <td>Pode trazer interpretações e análises do repórter.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
